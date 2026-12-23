@@ -53,49 +53,67 @@ Petualangan dimulai di **Prolog Gubuk Pegunungan Sōjirō**, tempat mentor tua m
 | --- | --- |
 | ![Parry Adaptif dengan kilau benturan PARRY](docs/screenshots/03_parry_adaptif.jpg) | ![Boss Oni Penjaga Desa di arena Desa Terbakar](docs/screenshots/04_bab1_desa_terbakar_boss_oni.jpg) |
 
-```text
-res://
-├── assets/
-│   ├── art/        
-│   ├── audio/      
-│   ├── fonts/      
-│   └── shaders/    
-├── data/           
-│   ├── body_parts/
-│   ├── abilities/
-│   ├── weapons/
-│   ├── bosses/
-│   ├── items/
-│   ├── dialogue/
-│   └── letters/
-├── scenes/
-│   ├── player/
-│   ├── enemies/
-│   ├── bosses/
-│   ├── world/      
-│   ├── ui/
-│   └── fx/
-├── scripts/
-│   ├── core/       
-│   ├── player/
-│   ├── combat/
-│   ├── bosses/
-│   ├── enemies/
-│   ├── npcs/
-│   ├── world/
-│   ├── fx/
-│   ├── ui/
-│   └── systems/    
-├── tests/          
-└── docs/         
-```
+## Fitur Andalan
 
-## Autoload Aktif
+### Parry Adaptif
 
-- `EventBus` (`res://scripts/core/event_bus.gd`)
-- `GameState` (`res://scripts/core/game_state.gd`)
-- `SaveSystem` (`res://scripts/systems/save_system.gd`)
-- `SceneRouter` (`res://scripts/core/scene_router.gd`)
-- `AudioManager` (`res://scripts/systems/audio_manager.gd`)
-- `BodyPartManager` (`res://scripts/systems/body_part_manager.gd`)
-- `MCPRuntimeServer` (`res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd`, tooling runtime/editor)
+Parry hanya butuh satu tombol (`L` / `Q`), tetapi reaksinya mengikuti jenis dan berat senjata lawan:
+
+- **Kayu** memunculkan label `TANGKIS!` dengan benturan ringan dan dorongan kecil.
+- **Bilah** memunculkan `PARRY!` dengan kilau benturan dan percikan tinta.
+- **Gada berat** memunculkan `TANGKIS BERAT!`, getaran kamera lebih kuat, dan musuh terkena stagger lebih lama (`×1.25`).
+
+Jendela parry default `0,18` detik dan melebar jadi `0,25` detik setelah **Perisai Parry** dari Tangan Kiri terbuka. Warna telegraf konsisten: emas boleh ditangkis, merah wajib di-dash, indigo menandai proyektil dan sihir.
+
+### Dua Wujud: Pahlawan dan Yokai
+
+Tombol `Tab` / `T` mengganti wujud pemain dengan cooldown global `3` detik. Setiap bagian tubuh punya dua jurus: satu untuk mode **Yokai** yang memakai Kegare, satu untuk mode **Pahlawan** yang memakai Tenaga. Contohnya Tangan Kanan: **Cakar Oni** (`55` damage, memecah dinding retak, `+12` Kegare) berganti jadi **Ofuda Segel** (`25` damage, membuat target menerima `+20%` damage selama `4` detik, `15` Tenaga).
+
+Panel bagian tubuh (`F1`) bisa dipakai untuk melihat daftar bagian, mengunci mode per bagian (pin kuil), dan memantau ambang Kegare.
+
+### Arena Bos Interaktif
+
+Bos Oni Penjaga Desa (`1500` HP) punya tiga fase:
+
+| Fase | Ambang HP | Perubahan |
+| --- | --- | --- |
+| 1 | `100%` | Pola dasar: hantaman kanabo, serangan menerjang, dan lompatan hantam |
+| 2 | `≤ 66%` | Kecepatan `×1.15`, arena mendapat zona api berpindah |
+| 3 | `≤ 33%` | Kecepatan `×1.28`, kombinasi tiga hantaman ditambah api |
+
+Saat pemain masuk arena, pintu masuk dan keluar terkunci sampai pertarungan selesai. **Pilar Arena** bukan hiasan: memancing bos menabrak pilar yang sama dua kali akan menghancurkannya, membuka kondisinya selama `3` detik dengan titik lemah yang menerima `1.75×` damage. Kuil checkpoint di dekat arena memulihkan HP dan Hyōtan, menyimpan titik respawn, dan mereset arena kalau pemain ingin mengulang.
+
+### Pergerakan Tempur
+
+- **Iaijutsu Flash-Dash**: tahan `K`, lepas otomatis setelah penuh, lalu meluncur dengan tebasan yang memberi stagger.
+- **Pogo**: serangan bawah di udara memantul dari musuh atau duri, membuka jalur vertikal dan combo udara.
+- **Dash beruntun**: dash dasar punya i-frame singkat; Kaki Kanan menambah Dash Ganda dan Luncur Angin.
+
+## Perjalanan Protagonis: 0/10 → 10/10
+
+Protagonis mulai sebagai chimera yang dijahit dari sepuluh yokai. Setiap Penjaga yang dikalahkan memulihkan satu bagian tubuh manusiawi sekaligus membuka dua jurus barunya. Bab I membuka **Tangan Kanan** dari Oni sebagai bagian pertama.
+
+| # | Bagian Tubuh | Penjaga | Jurus Yokai | Jurus Pahlawan |
+| --- | --- | --- | --- | --- |
+| 1 | Tangan Kanan | Oni | Cakar Oni | Ofuda Segel |
+| 2 | Kaki Kanan | Kappa | Lompat Air | Dash Ganda |
+| 3 | Tangan Kiri | Tsuchigumo | Jaring | Perisai Parry |
+| 4 | Punggung | Tengu | Sayap Gelap | Luncur Angin |
+| 5 | Telinga | Nue | Pendengaran Buas | Baca Pola |
+| 6 | Mata | Kitsune | Klon Ilusi | Mata Titik Lemah |
+| 7 | Suara | Nure-onna | Jerit Duka | Mantra Penguat |
+| 8 | Tulang Rusuk | Gashadokuro | Perisai Tulang | Aura Penjaga |
+| 9 | Perut | Orochi | Ledakan Naga | Sihir Terarah |
+| 10 | Jantung | Kagetora | Wujud Kegelapan | Jurus Penutup |
+
+Pin mode kuil memungkinkan pemain memaksa bagian tubuh tertentu tetap di wujud Pahlawan atau Yokai, misalnya untuk memakai Perisai Parry tanpa ikut berpindah ke seluruh jurus Yokai.
+
+## Arah Seni & Presentasi
+
+- **Bahasa visual**: sapuan tinta *sumi-e*, tekstur kertas washi, cahaya lampion, dan latar parallax bergaya lukisan Edo.
+- **Karakter rig**: sprite cut-out dengan `Skeleton2D`, termasuk pose ancang-ancang dan *squash* saat serangan berat atau penutup mendarat.
+- **Efek prosedural**: `VfxSpawner` merakit busur tebasan, afterimage, ledakan benturan, segel Ofuda, cakar Oni, gelombang hantam, asap debu, dan label mengambang langsung dari kode.
+- **HUD**: bar HP, ikon Hyōtan, bar Tenaga, bar Kegare, status mode, checklist prolog, dan slot jurus aktif ditampilkan dalam bingkai sapuan kuas.
+- **Umpan balik tempur**: kilau benturan parry berbeda per jenis senjata, telegraf emas/merah/indigo, getaran kamera bertingkat, dan label hasil tangkisan.
+
+
