@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"ofuda_segel"
+display_name = "Ofuda Segel"
+mode = 1
+resource_type = 2
+cost = 15.0
+cooldown = 2.0
+damage = 25
+duration = 4.0
+description = "Jimat 25 dmg; musuh menerima +20% damage selama 4s (15 Tenaga)."
+effect_tags = Array[StringName]([&"vulnerability_20"])
+grants_movement = Array[StringName]([])

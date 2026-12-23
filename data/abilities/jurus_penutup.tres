@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"jurus_penutup"
+display_name = "Jurus Penutup"
+mode = 1
+resource_type = 2
+cost = 70.0
+cooldown = 60.0
+damage = 80
+duration = 0.0
+description = "Satu serangan penutup 80 dmg (70 Tenaga, CD 60s)."
+effect_tags = Array[StringName]([&"finisher_strike"])
+grants_movement = Array[StringName]([])

@@ -1,0 +1,416 @@
+[gd_scene format=3 uid="uid://4rsipkntrk48"]
+
+[ext_resource type="Script" uid="uid://c3eoh24astsk2" path="res://scripts/world/boss_arena_controller.gd" id="1_73deq"]
+[ext_resource type="Texture2D" uid="uid://t4b1lb4cxtgy" path="res://assets/art/environments/desa_terbakar/desa_terbakar_backdrop.png" id="2_7kjxf"]
+[ext_resource type="Texture2D" uid="uid://b4ex0hsmbnmbd" path="res://assets/art/environments/desa_terbakar/burned_house.png" id="3_w3wqs"]
+[ext_resource type="Texture2D" uid="uid://7rhwaflqsa06" path="res://assets/art/environments/desa_terbakar/stone_lantern.png" id="4_sbeeh"]
+[ext_resource type="Texture2D" uid="uid://bhcct3di4i4jm" path="res://assets/art/environments/desa_terbakar/flame_1.png" id="5_ynfli"]
+[ext_resource type="Texture2D" uid="uid://cxaokrar50s6y" path="res://assets/art/environments/desa_terbakar/flame_2.png" id="6_l6pwu"]
+[ext_resource type="Texture2D" uid="uid://dpxigxurv8hnx" path="res://assets/art/environments/desa_terbakar/ground_strip.png" id="7_26pdf"]
+[ext_resource type="Texture2D" uid="uid://bghyqhek1gych" path="res://assets/art/environments/desa_terbakar/bridge_platform.png" id="8_ehmvi"]
+[ext_resource type="Script" uid="uid://dxobknprdvrrj" path="res://scripts/world/arena_pillar.gd" id="9_sbytx"]
+[ext_resource type="Texture2D" uid="uid://b7860ybfagc7a" path="res://assets/art/bosses/oni/oni_burned_pillar.png" id="10_ak0kr"]
+[ext_resource type="Texture2D" uid="uid://bxcwoly0uksv3" path="res://assets/art/environments/desa_terbakar/seal_barrier.png" id="11_edqv4"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="12_hjbwp"]
+[ext_resource type="Texture2D" uid="uid://bglrvpon3fg5y" path="res://assets/art/environments/desa_terbakar/flame_3.png" id="13_627s4"]
+[ext_resource type="Script" uid="uid://b7onds3jjqlqq" path="res://scripts/world/shrine_checkpoint.gd" id="14_04667"]
+[ext_resource type="Texture2D" uid="uid://dnjp6iffncat8" path="res://assets/art/environments/desa_terbakar/shrine_kuil.png" id="15_3bbvg"]
+[ext_resource type="Script" uid="uid://djessf0epti5n" path="res://scripts/combat/damage_number_pool.gd" id="16_xcksk"]
+[ext_resource type="PackedScene" uid="uid://wvftfwjpb6dn" path="res://scenes/fx/damage_number.tscn" id="17_vifsr"]
+[ext_resource type="Script" uid="uid://d13eyjqxk6urq" path="res://scripts/combat/projectile_pool.gd" id="18_sf5c1"]
+[ext_resource type="PackedScene" uid="uid://ccgymn8x5qmi3" path="res://scenes/fx/projectile.tscn" id="19_jot4y"]
+[ext_resource type="PackedScene" uid="uid://cdpdicumqf58y" path="res://scenes/player/player.tscn" id="20_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ko_oni.tscn" id="21_kooni"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/skeleton_soldier.tscn" id="21b_skel"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_oni.tscn" id="22_oni"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="23_hud"]
+[ext_resource type="PackedScene" uid="uid://drt3py6o168ol" path="res://scenes/ui/boss_health_bar.tscn" id="24_bhud"]
+[ext_resource type="Script" path="res://scripts/world/ambient_effects.gd" id="25_amb"]
+[ext_resource type="Script" path="res://scripts/world/stage_polish.gd" id="26_polish"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_usghs"]
+size = Vector2(4200, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6d2kd"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hi7y"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxt3o"]
+size = Vector2(210, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6quns"]
+size = Vector2(210, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhjvg"]
+size = Vector2(210, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgj1s"]
+size = Vector2(210, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbvug"]
+size = Vector2(52, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7f705"]
+size = Vector2(44, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ripti"]
+size = Vector2(44, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06y17"]
+size = Vector2(140, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vltjf"]
+size = Vector2(128, 190)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixuk3"]
+size = Vector2(96, 150)
+
+[node name="DesaTerbakarStage" type="Node2D" unique_id=1060063781]
+script = ExtResource("1_73deq")
+boss_node_path = NodePath("./BossOni")
+health_bar_path = NodePath("./BossHealthBar")
+shrine_path = NodePath("./ShrineCheckpoint")
+moving_hazard_enabled = false
+erupting_hazard_enabled = true
+hazard_min_x = 2480.0
+hazard_max_x = 3420.0
+hazard_damage = 16
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2038499354]
+
+[node name="SkyWash" type="ColorRect" parent="ParallaxBackground"]
+offset_left = -200.0
+offset_top = -300.0
+offset_right = 2120.0
+offset_bottom = 1280.0
+color = Color(0.91, 0.83, 0.72, 1)
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=324817337]
+motion_scale = Vector2(0.18, 0.04)
+
+[node name="BackdropSprite" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1396310084]
+modulate = Color(0.94, 0.89, 0.82, 0.68)
+position = Vector2(0, -195)
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("2_7kjxf")
+centered = false
+
+[node name="AmbientEffects" type="Node2D" parent="."]
+script = ExtResource("25_amb")
+floor_y = 816.0
+
+[node name="StagePolish" type="Node2D" parent="."]
+script = ExtResource("26_polish")
+floor_surface_y = 816.0
+
+[node name="SceneryProps" type="Node2D" parent="." unique_id=1746047071]
+z_index = -2
+
+[node name="BurnedHouse1" type="Sprite2D" parent="SceneryProps" unique_id=642234204]
+modulate = Color(0.78, 0.72, 0.66, 0.94)
+position = Vector2(360, 696)
+texture = ExtResource("3_w3wqs")
+
+[node name="BurnedHouse2" type="Sprite2D" parent="SceneryProps" unique_id=60730321]
+visible = false
+position = Vector2(1320, 696)
+texture = ExtResource("3_w3wqs")
+
+[node name="BurnedHouse3" type="Sprite2D" parent="SceneryProps" unique_id=393633946]
+visible = false
+position = Vector2(2980, 696)
+texture = ExtResource("3_w3wqs")
+
+[node name="StoneLantern1" type="Sprite2D" parent="SceneryProps" unique_id=1207403062]
+position = Vector2(140, 733)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("4_sbeeh")
+
+[node name="StoneLantern2" type="Sprite2D" parent="SceneryProps" unique_id=234356828]
+position = Vector2(1830, 733)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("4_sbeeh")
+
+[node name="DecorFlame1" type="Sprite2D" parent="SceneryProps" unique_id=1076819829]
+position = Vector2(560, 786)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("5_ynfli")
+
+[node name="DecorFlame2" type="Sprite2D" parent="SceneryProps" unique_id=1391592670]
+position = Vector2(1580, 786)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("6_l6pwu")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=921990709]
+position = Vector2(1920, 858)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1589340410]
+position = Vector2(0, 36)
+shape = SubResource("RectangleShape2D_usghs")
+
+[node name="GroundTile1" type="Sprite2D" parent="Ground" unique_id=1837126178]
+position = Vector2(-1650, -3)
+texture = ExtResource("7_26pdf")
+
+[node name="GroundTile2" type="Sprite2D" parent="Ground" unique_id=262304659]
+position = Vector2(-550, -3)
+texture = ExtResource("7_26pdf")
+
+[node name="GroundTile3" type="Sprite2D" parent="Ground" unique_id=2007039964]
+position = Vector2(550, -3)
+texture = ExtResource("7_26pdf")
+
+[node name="GroundTile4" type="Sprite2D" parent="Ground" unique_id=1833549856]
+position = Vector2(1650, -3)
+texture = ExtResource("7_26pdf")
+
+[node name="LeftBoundaryWall" type="StaticBody2D" parent="." unique_id=1823765176]
+position = Vector2(-40, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundaryWall" unique_id=589522147]
+shape = SubResource("RectangleShape2D_6d2kd")
+
+[node name="RightBoundaryWall" type="StaticBody2D" parent="." unique_id=510099247]
+position = Vector2(3800, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundaryWall" unique_id=2108474304]
+shape = SubResource("RectangleShape2D_5hi7y")
+
+[node name="ApproachPlatform1" type="StaticBody2D" parent="." unique_id=521745422]
+position = Vector2(840, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ApproachPlatform1" unique_id=1609325251]
+shape = SubResource("RectangleShape2D_fxt3o")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ApproachPlatform1" unique_id=331803201]
+modulate = Color(1.25, 1.15, 1.05, 1)
+scale = Vector2(0.32, 0.34)
+texture = ExtResource("8_ehmvi")
+
+[node name="ApproachPlatform2" type="StaticBody2D" parent="." unique_id=920629406]
+position = Vector2(1440, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ApproachPlatform2" unique_id=325635791]
+shape = SubResource("RectangleShape2D_6quns")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ApproachPlatform2" unique_id=264714464]
+modulate = Color(1.25, 1.15, 1.05, 1)
+scale = Vector2(0.32, 0.34)
+texture = ExtResource("8_ehmvi")
+
+[node name="ArenaPlatformLeft" type="StaticBody2D" parent="." unique_id=205888522]
+position = Vector2(2680, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPlatformLeft" unique_id=1375135345]
+shape = SubResource("RectangleShape2D_qhjvg")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ArenaPlatformLeft" unique_id=462844356]
+modulate = Color(1.25, 1.15, 1.05, 1)
+scale = Vector2(0.32, 0.34)
+texture = ExtResource("8_ehmvi")
+
+[node name="ArenaPlatformRight" type="StaticBody2D" parent="." unique_id=1662487135]
+position = Vector2(3260, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPlatformRight" unique_id=241023414]
+shape = SubResource("RectangleShape2D_dgj1s")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ArenaPlatformRight" unique_id=67146706]
+modulate = Color(1.25, 1.15, 1.05, 1)
+scale = Vector2(0.32, 0.34)
+texture = ExtResource("8_ehmvi")
+
+[node name="ArenaPillar" type="StaticBody2D" parent="." unique_id=49504289]
+position = Vector2(2980, 751)
+script = ExtResource("9_sbytx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPillar" unique_id=1244739053]
+shape = SubResource("RectangleShape2D_kbvug")
+
+[node name="Sprite2D" type="Sprite2D" parent="ArenaPillar" unique_id=1771856072]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_ak0kr")
+
+[node name="Label" type="Label" parent="ArenaPillar" unique_id=770788143]
+offset_left = -52.0
+offset_top = -95.0
+offset_right = 52.0
+offset_bottom = -70.0
+text = "PILAR KAYU"
+
+[node name="EntranceDoor" type="StaticBody2D" parent="." unique_id=1639580050]
+position = Vector2(2280, 656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceDoor" unique_id=573063599]
+shape = SubResource("RectangleShape2D_7f705")
+
+[node name="Sprite2D" type="Sprite2D" parent="EntranceDoor" unique_id=1976144292]
+scale = Vector2(0.35, 0.65)
+texture = ExtResource("11_edqv4")
+
+[node name="ExitDoor" type="StaticBody2D" parent="." unique_id=146361675]
+position = Vector2(3680, 656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=770138465]
+shape = SubResource("RectangleShape2D_ripti")
+
+[node name="Sprite2D" type="Sprite2D" parent="ExitDoor" unique_id=1444386729]
+scale = Vector2(0.35, 0.65)
+texture = ExtResource("11_edqv4")
+
+[node name="EntryTrigger" type="Area2D" parent="." unique_id=359582616]
+position = Vector2(2440, 640)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntryTrigger" unique_id=1825051940]
+shape = SubResource("RectangleShape2D_06y17")
+
+[node name="ArenaHazardZone" type="Area2D" parent="." unique_id=1940773312]
+position = Vector2(3160, 816)
+collision_layer = 64
+collision_mask = 32
+monitoring = false
+script = ExtResource("12_hjbwp")
+reset_target_on_exit = true
+blocked_by_world = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaHazardZone" unique_id=1130737459]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_vltjf")
+
+[node name="Visual" type="Node2D" parent="ArenaHazardZone" unique_id=1616475744]
+
+[node name="FlameLeft" type="Sprite2D" parent="ArenaHazardZone/Visual" unique_id=1088833862]
+position = Vector2(-28, -56)
+scale = Vector2(0.38, 0.68)
+texture = ExtResource("5_ynfli")
+
+[node name="FlameMid" type="Sprite2D" parent="ArenaHazardZone/Visual" unique_id=2113447160]
+position = Vector2(0, -88)
+scale = Vector2(0.46, 0.96)
+texture = ExtResource("6_l6pwu")
+
+[node name="FlameRight" type="Sprite2D" parent="ArenaHazardZone/Visual" unique_id=1537699319]
+position = Vector2(28, -52)
+scale = Vector2(0.38, 0.64)
+texture = ExtResource("13_627s4")
+
+[node name="ShrineCheckpoint" type="Area2D" parent="." unique_id=1167893697]
+position = Vector2(2110, 738)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("14_04667")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShrineCheckpoint" unique_id=1783205278]
+shape = SubResource("RectangleShape2D_ixuk3")
+
+[node name="Sprite2D" type="Sprite2D" parent="ShrineCheckpoint" unique_id=177497654]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("15_3bbvg")
+
+[node name="PromptLabel" type="Label" parent="ShrineCheckpoint" unique_id=634781040]
+visible = false
+offset_left = -120.0
+offset_top = -114.0
+offset_right = 140.0
+offset_bottom = -88.0
+
+[node name="DamageNumberPool" type="Node2D" parent="." unique_id=1974534582]
+script = ExtResource("16_xcksk")
+number_scene = ExtResource("17_vifsr")
+
+[node name="ProjectilePool" type="Node2D" parent="." unique_id=51825954]
+script = ExtResource("18_sf5c1")
+projectile_scene = ExtResource("19_jot4y")
+
+[node name="ArenaStatusLabel" type="Label" parent="." unique_id=369830706]
+offset_left = 2640.0
+offset_top = 340.0
+offset_right = 2641.0
+offset_bottom = 363.0
+text = ""
+
+[node name="Player" parent="." instance=ExtResource("20_player")]
+position = Vector2(220, 774)
+
+[node name="Camera2D" parent="Player"]
+zoom = Vector2(1.35, 1.35)
+limit_left = 0
+limit_right = 3760
+limit_bottom = 926
+
+[node name="KoOni_1" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(700, 776)
+patrol_distance = 95.0
+detect_range = 250.0
+
+[node name="KoOni_3" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(560, 776)
+patrol_distance = 90.0
+detect_range = 240.0
+
+[node name="SkeletonSoldier_2" parent="." instance=ExtResource("21b_skel")]
+position = Vector2(840, 672)
+patrol_distance = 55.0
+detect_range = 250.0
+
+[node name="KoOni_4" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(1040, 776)
+patrol_distance = 95.0
+detect_range = 250.0
+
+[node name="SkeletonSoldier_1" parent="." instance=ExtResource("21b_skel")]
+position = Vector2(1220, 772)
+patrol_distance = 95.0
+detect_range = 250.0
+
+[node name="KoOni_5" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(1390, 776)
+patrol_distance = 90.0
+detect_range = 250.0
+
+[node name="SkeletonSoldier_3" parent="." instance=ExtResource("21b_skel")]
+position = Vector2(1440, 672)
+patrol_distance = 55.0
+detect_range = 250.0
+
+[node name="KoOni_6" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(1560, 776)
+patrol_distance = 90.0
+detect_range = 250.0
+
+[node name="KoOni_2" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(1690, 776)
+patrol_distance = 95.0
+detect_range = 250.0
+
+[node name="SkeletonSoldier_4" parent="." instance=ExtResource("21b_skel")]
+position = Vector2(1810, 772)
+patrol_distance = 90.0
+detect_range = 250.0
+
+[node name="KoOni_7" parent="." instance=ExtResource("21_kooni")]
+position = Vector2(1930, 776)
+patrol_distance = 85.0
+detect_range = 240.0
+
+[node name="SkeletonSoldier_5" parent="." instance=ExtResource("21b_skel")]
+position = Vector2(2030, 772)
+patrol_distance = 75.0
+detect_range = 240.0
+
+[node name="BossOni" parent="." instance=ExtResource("22_oni")]
+position = Vector2(3520, 730)
+
+[node name="GameHUD" parent="." instance=ExtResource("23_hud")]
+
+[node name="BossHealthBar" parent="." instance=ExtResource("24_bhud")]
+
+[editable path="Player"]

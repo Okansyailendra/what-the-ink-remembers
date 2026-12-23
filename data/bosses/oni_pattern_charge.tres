@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_ap"]
+
+[resource]
+script = ExtResource("1_ap")
+pattern_id = &"oni_charge_dash"
+display_name = "Tabrak Lurus"
+attack_kind = 1
+telegraph_type = 1
+telegraph_duration = 0.6
+hitbox_size = Vector2(105, 130)
+hitbox_offset = Vector2(52, 0)
+damage = 16
+active_duration = 0.9
+recover_duration = 0.65
+move_speed = 680.0
+selection_weight = 1.0
+min_phase = 1
+max_phase = 3
+triggers_vulnerability_on_wall = true

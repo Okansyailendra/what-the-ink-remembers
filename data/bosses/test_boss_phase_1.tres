@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BossPhaseData" format=3 uid="uid://drksgp4slg144"]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_04t73"]
+[ext_resource type="Resource" uid="uid://dt0s1ahw32kp5" path="res://data/bosses/test_boss_pattern_swing.tres" id="2_t5e43"]
+[ext_resource type="Resource" uid="uid://dn8marfdulpd7" path="res://data/bosses/test_boss_pattern_charge.tres" id="3_ydxgm"]
+[ext_resource type="Script" uid="uid://cb8d0wv25eq5i" path="res://scripts/bosses/boss_phase_data.gd" id="4_8bfqy"]
+
+[resource]
+script = ExtResource("4_8bfqy")
+patterns = Array[ExtResource("1_04t73")]([ExtResource("2_t5e43"), ExtResource("3_ydxgm")])
+transition_duration = 0.8
+arena_modifier_tag = &"phase_1_standard"

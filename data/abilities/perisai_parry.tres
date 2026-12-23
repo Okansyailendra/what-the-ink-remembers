@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"perisai_parry"
+display_name = "Perisai Parry"
+mode = 1
+resource_type = 0
+cost = 0.0
+cooldown = 0.0
+damage = 0
+duration = 0.25
+description = "Jendela parry lebih longgar (0.25s) dan memantulkan proyektil."
+effect_tags = Array[StringName]([&"parry_window_025", &"reflect_projectile"])
+grants_movement = Array[StringName]([])

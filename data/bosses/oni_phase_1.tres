@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BossPhaseData" format=3]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_ap"]
+[ext_resource type="Resource" path="res://data/bosses/oni_pattern_kanabo_slam.tres" id="2_p1"]
+[ext_resource type="Resource" path="res://data/bosses/oni_pattern_charge.tres" id="3_p2"]
+[ext_resource type="Resource" path="res://data/bosses/oni_pattern_leap_slam.tres" id="4_p3"]
+[ext_resource type="Script" uid="uid://cb8d0wv25eq5i" path="res://scripts/bosses/boss_phase_data.gd" id="5_bp"]
+
+[resource]
+script = ExtResource("5_bp")
+phase_number = 1
+hp_threshold_ratio = 1.0
+patterns = Array[ExtResource("1_ap")]([ExtResource("2_p1"), ExtResource("3_p2"), ExtResource("4_p3")])
+speed_multiplier = 1.0
+recover_multiplier = 1.0
+transition_duration = 0.85
+arena_modifier_tag = &"standar"
+enable_arena_hazards = false

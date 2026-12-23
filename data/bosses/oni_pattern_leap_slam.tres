@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_ap"]
+
+[resource]
+script = ExtResource("1_ap")
+pattern_id = &"oni_leap_slam"
+display_name = "Lompat Menimpa"
+attack_kind = 4
+telegraph_type = 0
+telegraph_duration = 0.65
+hitbox_size = Vector2(240, 90)
+hitbox_offset = Vector2(0, 44)
+damage = 28
+active_duration = 0.26
+recover_duration = 0.75
+leap_velocity = Vector2(380, -760)
+selection_weight = 0.9
+min_phase = 1
+max_phase = 3

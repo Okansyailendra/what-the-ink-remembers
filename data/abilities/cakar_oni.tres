@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"cakar_oni"
+display_name = "Cakar Oni"
+mode = 0
+resource_type = 1
+cost = 12.0
+cooldown = 3.0
+damage = 55
+duration = 0.0
+description = "Cakar 55 dmg dan hancurkan dinding retak (+12 Kegare)."
+effect_tags = Array[StringName]([&"break_wall"])
+grants_movement = Array[StringName]([&"can_break_walls"])

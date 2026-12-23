@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://ddchc8hy805ml"]
+
+[ext_resource type="Script" uid="uid://ducj5kqexc2fb" path="res://scripts/bosses/boss_base.gd" id="1_eiywa"]
+[ext_resource type="Resource" path="res://data/bosses/oni_boss_data.tres" id="2_tsm27"]
+[ext_resource type="Script" uid="uid://dkvda4l0p8h6y" path="res://scripts/combat/hurtbox_component.gd" id="3_qiof7"]
+[ext_resource type="Texture2D" uid="uid://cilo4l7qkcvue" path="res://assets/art/fx/ink_slash.png" id="4_5ood8"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="5_ydoco"]
+[ext_resource type="Texture2D" uid="uid://bnt407qoyx50c" path="res://assets/art/bosses/oni/oni_leg_left.png" id="6_augl4"]
+[ext_resource type="Texture2D" uid="uid://orhmjtrh7xhn" path="res://assets/art/bosses/oni/oni_leg_right.png" id="7_7c3b6"]
+[ext_resource type="Texture2D" uid="uid://dlrjnq6jb3ead" path="res://assets/art/bosses/oni/oni_torso.png" id="8_ou3mk"]
+[ext_resource type="Texture2D" uid="uid://c3okmqixpan2m" path="res://assets/art/bosses/oni/oni_head.png" id="9_l3erh"]
+[ext_resource type="Texture2D" uid="uid://60syyw3r6veb" path="res://assets/art/bosses/oni/oni_arm_left_upper.png" id="10_rfyfx"]
+[ext_resource type="Texture2D" uid="uid://dufo0xj2jvk7n" path="res://assets/art/bosses/oni/oni_arm_left_lower.png" id="11_ipsd5"]
+[ext_resource type="Texture2D" uid="uid://leptdbqef315" path="res://assets/art/bosses/oni/oni_arm_right_upper.png" id="12_qh6kj"]
+[ext_resource type="Texture2D" uid="uid://cid4gx4jy7syr" path="res://assets/art/bosses/oni/oni_arm_right_lower.png" id="13_xkhyu"]
+[ext_resource type="Texture2D" uid="uid://ntaos2h6hm8i" path="res://assets/art/bosses/oni/oni_kanabo.png" id="14_qbsul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at5tk"]
+size = Vector2(106, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8rvw"]
+size = Vector2(114, 172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2oix"]
+size = Vector2(140, 120)
+
+[node name="BossOni" type="CharacterBody2D" unique_id=2122989385]
+collision_layer = 8
+script = ExtResource("1_eiywa")
+boss_data = ExtResource("2_tsm27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=522041835]
+shape = SubResource("RectangleShape2D_at5tk")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1070850737]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_qiof7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=990337616]
+shape = SubResource("RectangleShape2D_r8rvw")
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=311965492]
+
+[node name="BodyRect" type="ColorRect" parent="VisualRoot" unique_id=1011466815]
+visible = false
+offset_left = -53.0
+offset_top = -84.0
+offset_right = 53.0
+offset_bottom = 84.0
+color = Color(0.55, 0.24, 0.22, 1)
+
+[node name="TelegraphRect" type="ColorRect" parent="VisualRoot" unique_id=876824044]
+visible = false
+offset_left = -58.0
+offset_top = -110.0
+offset_right = 58.0
+offset_bottom = -96.0
+color = Color(0.95, 0.22, 0.22, 1)
+
+[node name="WeakpointRect" type="ColorRect" parent="VisualRoot" unique_id=503993939]
+visible = false
+offset_left = -22.0
+offset_top = -28.0
+offset_right = 22.0
+offset_bottom = 16.0
+color = Color(0.35, 1, 0.9, 0.95)
+
+[node name="AttackVisual" type="ColorRect" parent="VisualRoot" unique_id=2038615800]
+visible = false
+self_modulate = Color(1, 1, 1, 0.28)
+offset_left = 26.0
+offset_top = -60.0
+offset_right = 166.0
+offset_bottom = 60.0
+color = Color(0.95, 0.22, 0.22, 0)
+
+[node name="SwingSlash" type="Sprite2D" parent="VisualRoot/AttackVisual" unique_id=1295800155]
+position = Vector2(70, 60)
+scale = Vector2(0.35, 0.42)
+texture = ExtResource("4_5ood8")
+
+[node name="AttackHitbox" type="Area2D" parent="VisualRoot" unique_id=225153837]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("5_ydoco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/AttackHitbox" unique_id=763025223]
+position = Vector2(96, 8)
+shape = SubResource("RectangleShape2D_i2oix")
+
+[node name="BossSkeleton" type="Skeleton2D" parent="VisualRoot" unique_id=30410456]
+position = Vector2(0, -34)
+scale = Vector2(-0.3, 0.3)
+
+[node name="Hip" type="Bone2D" parent="VisualRoot/BossSkeleton" unique_id=755063174]
+position = Vector2(0, 80)
+rest = Transform2D(1, 0, 0, 1, 0, 80)
+
+[node name="LegLeft" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip" unique_id=1280137903]
+z_index = -2
+position = Vector2(-42, 0)
+rest = Transform2D(1, 0, 0, 1, -42, 0)
+
+[node name="LegLeftSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/LegLeft" unique_id=1174016802]
+position = Vector2(-12, 140)
+texture = ExtResource("6_augl4")
+
+[node name="LegRight" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip" unique_id=1598011755]
+z_index = 1
+position = Vector2(46, 8)
+rest = Transform2D(1, 0, 0, 1, 46, 8)
+
+[node name="LegRightSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/LegRight" unique_id=1375070733]
+position = Vector2(-12, 132)
+texture = ExtResource("7_7c3b6")
+flip_h = true
+
+[node name="Torso" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip" unique_id=1871039447]
+position = Vector2(0, -15)
+rest = Transform2D(1, 0, 0, 1, 0, -15)
+
+[node name="TorsoSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso" unique_id=1938281050]
+position = Vector2(0, -175)
+texture = ExtResource("8_ou3mk")
+
+[node name="Head" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso" unique_id=2012583795]
+z_index = 2
+position = Vector2(-28, -320)
+rest = Transform2D(1, 0, 0, 1, -28, -320)
+
+[node name="HeadSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/Head" unique_id=1584894594]
+position = Vector2(-10, -70)
+texture = ExtResource("9_l3erh")
+
+[node name="ArmLeftUpper" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso" unique_id=616030144]
+z_index = -1
+position = Vector2(-105, -245)
+rest = Transform2D(1, 0, 0, 1, -105, -245)
+
+[node name="ArmLeftUpperSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmLeftUpper" unique_id=474539611]
+position = Vector2(-20, 70)
+texture = ExtResource("10_rfyfx")
+
+[node name="ArmLeftLower" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmLeftUpper" unique_id=673668338]
+position = Vector2(-25, 145)
+rest = Transform2D(1, 0, 0, 1, -25, 145)
+
+[node name="ArmLeftLowerSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmLeftUpper/ArmLeftLower" unique_id=1370522918]
+position = Vector2(-10, 85)
+texture = ExtResource("11_ipsd5")
+
+[node name="ArmRightUpper" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso" unique_id=178754613]
+z_index = 3
+position = Vector2(85, -245)
+rest = Transform2D(1, 0, 0, 1, 85, -245)
+
+[node name="ArmRightUpperSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmRightUpper" unique_id=1805696922]
+position = Vector2(18, 70)
+texture = ExtResource("12_qh6kj")
+
+[node name="ArmRightLower" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmRightUpper" unique_id=951225732]
+position = Vector2(30, 145)
+rest = Transform2D(1, 0, 0, 1, 30, 145)
+
+[node name="ArmRightLowerSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmRightUpper/ArmRightLower" unique_id=618911372]
+position = Vector2(-12, 85)
+texture = ExtResource("13_xkhyu")
+
+[node name="Weapon" type="Bone2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmRightUpper/ArmRightLower" unique_id=1874673152]
+z_index = 1
+position = Vector2(-25, 145)
+rest = Transform2D(1, 0, 0, 1, -25, 145)
+
+[node name="KanaboSprite" type="Sprite2D" parent="VisualRoot/BossSkeleton/Hip/Torso/ArmRightUpper/ArmRightLower/Weapon" unique_id=1665638284]
+position = Vector2(-175, 22)
+rotation = -0.27925268
+texture = ExtResource("14_qbsul")
+
+[node name="StateLabel" type="Label" parent="." unique_id=82351724]
+offset_left = -110.0
+offset_top = -140.0
+offset_right = 110.0
+offset_bottom = -115.0

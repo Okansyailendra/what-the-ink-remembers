@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"aura_penjaga"
+display_name = "Aura Penjaga"
+mode = 1
+resource_type = 2
+cost = 35.0
+cooldown = 25.0
+damage = 0
+duration = 8.0
+description = "Damage diterima -30% selama 8s (35 Tenaga, CD 25s)."
+effect_tags = Array[StringName]([&"damage_taken_minus_30"])
+grants_movement = Array[StringName]([])

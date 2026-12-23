@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BossPhaseData" format=3 uid="uid://ig6oar3m02qr"]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_emmug"]
+[ext_resource type="Resource" uid="uid://dt0s1ahw32kp5" path="res://data/bosses/test_boss_pattern_swing.tres" id="2_7be8v"]
+[ext_resource type="Resource" uid="uid://dn8marfdulpd7" path="res://data/bosses/test_boss_pattern_charge.tres" id="3_6guvi"]
+[ext_resource type="Resource" uid="uid://cbvu0pj3iqogt" path="res://data/bosses/test_boss_pattern_indigo_shot.tres" id="4_5f5rs"]
+[ext_resource type="Resource" uid="uid://dnk1ce3te2hv8" path="res://data/bosses/test_boss_pattern_slam.tres" id="5_hv61k"]
+[ext_resource type="Script" uid="uid://cb8d0wv25eq5i" path="res://scripts/bosses/boss_phase_data.gd" id="6_hc7mj"]
+
+[resource]
+script = ExtResource("6_hc7mj")
+phase_number = 3
+hp_threshold_ratio = 0.33
+patterns = Array[ExtResource("1_emmug")]([ExtResource("2_7be8v"), ExtResource("3_6guvi"), ExtResource("4_5f5rs"), ExtResource("5_hv61k")])
+speed_multiplier = 1.3
+recover_multiplier = 0.75
+transition_duration = 1.0
+arena_modifier_tag = &"bahaya_intensif_dan_slam"
+enable_arena_hazards = true

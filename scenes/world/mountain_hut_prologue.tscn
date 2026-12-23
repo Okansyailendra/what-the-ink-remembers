@@ -1,0 +1,474 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mountain_hut_prologue.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="3_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="4_hud"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/desa_terbakar/stone_lantern.png" id="5_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mountain_hut/mountain_hut_backdrop.png" id="6_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mountain_hut/mountain_ground_strip.png" id="7_ground"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/desa_terbakar/bridge_platform.png" id="8_bridge"]
+[ext_resource type="Script" path="res://scripts/npcs/sojiro_sparring.gd" id="9_sojiro"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox_component.gd" id="10_hurt"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox_component.gd" id="11_hit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="12_bhud"]
+[ext_resource type="Script" path="res://scripts/combat/damage_number_pool.gd" id="13_dpool"]
+[ext_resource type="PackedScene" path="res://scenes/fx/damage_number.tscn" id="14_dnum"]
+
+[sub_resource type="SystemFont" id="SystemFont_edo_serif"]
+font_names = PackedStringArray("Liberation Serif", "FreeSerif", "Noto Serif", "Georgia", "serif")
+font_weight = 700
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2400, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(180, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(180, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(180, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sojiro_body"]
+size = Vector2(46, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sojiro_hurt"]
+size = Vector2(62, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sojiro_staff"]
+size = Vector2(118, 66)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog_wash"]
+bg_color = Color(0.09, 0.07, 0.06, 0.84)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.62, 0.38, 0.82)
+
+[node name="MountainHutPrologue" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyWash" type="ColorRect" parent="ParallaxBackground"]
+offset_left = -200.0
+offset_top = -300.0
+offset_right = 2200.0
+offset_bottom = 1200.0
+color = Color(0.92, 0.86, 0.76, 1)
+
+[node name="MountainLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.18, 0.04)
+
+[node name="BackdropArt" type="Sprite2D" parent="ParallaxBackground/MountainLayer"]
+modulate = Color(0.99, 0.96, 0.92, 0.96)
+position = Vector2(0, -195)
+scale = Vector2(1.24, 1.24)
+texture = ExtResource("6_bg")
+centered = false
+
+[node name="FarRidge" type="Polygon2D" parent="ParallaxBackground/MountainLayer"]
+visible = false
+color = Color(0.62, 0.6, 0.54, 0.62)
+polygon = PackedVector2Array(-200, 920, -200, 520, 140, 390, 430, 470, 760, 320, 1140, 440, 1490, 290, 1880, 420, 2320, 350, 2500, 920)
+
+[node name="MidRidge" type="Polygon2D" parent="ParallaxBackground/MountainLayer"]
+visible = false
+color = Color(0.42, 0.41, 0.36, 0.72)
+polygon = PackedVector2Array(-200, 960, -200, 620, 220, 500, 580, 580, 940, 450, 1280, 560, 1660, 470, 2060, 540, 2500, 480, 2500, 960)
+
+[node name="MistBand" type="ColorRect" parent="ParallaxBackground/MountainLayer"]
+visible = false
+offset_left = -200.0
+offset_top = 600.0
+offset_right = 2500.0
+offset_bottom = 860.0
+color = Color(0.92, 0.87, 0.77, 0.34)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(1100, 886)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="EarthWall" type="ColorRect" parent="Ground"]
+visible = false
+offset_left = -1200.0
+offset_top = -70.0
+offset_right = 1200.0
+offset_bottom = 70.0
+color = Color(0.22, 0.19, 0.16, 1)
+
+[node name="MossTop" type="ColorRect" parent="Ground"]
+visible = false
+offset_left = -1200.0
+offset_top = -72.0
+offset_right = 1200.0
+offset_bottom = -58.0
+color = Color(0.32, 0.35, 0.25, 1)
+
+[node name="InkTopLine" type="ColorRect" parent="Ground"]
+visible = false
+offset_left = -1200.0
+offset_top = -73.0
+offset_right = 1200.0
+offset_bottom = -70.0
+color = Color(0.1, 0.08, 0.07, 1)
+
+[node name="GroundTile1" type="Sprite2D" parent="Ground"]
+position = Vector2(-685, -14)
+texture = ExtResource("7_ground")
+
+[node name="GroundTile2" type="Sprite2D" parent="Ground"]
+position = Vector2(345, -14)
+texture = ExtResource("7_ground")
+
+[node name="GroundTile3" type="Sprite2D" parent="Ground"]
+position = Vector2(1375, -14)
+texture = ExtResource("7_ground")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-40, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2240, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="LowRockPlatform" type="StaticBody2D" parent="."]
+position = Vector2(1465, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowRockPlatform"]
+shape = SubResource("RectangleShape2D_step")
+one_way_collision = true
+
+[node name="RockVisual" type="Polygon2D" parent="LowRockPlatform"]
+visible = false
+color = Color(0.28, 0.26, 0.22, 1)
+polygon = PackedVector2Array(-92, -12, 92, -12, 86, 14, -84, 14)
+
+[node name="MossCap" type="Polygon2D" parent="LowRockPlatform"]
+visible = false
+color = Color(0.36, 0.4, 0.28, 1)
+polygon = PackedVector2Array(-90, -14, 90, -14, 88, -6, -88, -6)
+
+[node name="BridgeArt" type="Sprite2D" parent="LowRockPlatform"]
+modulate = Color(1.08, 1.05, 0.96, 1)
+scale = Vector2(0.28, 0.32)
+texture = ExtResource("8_bridge")
+
+[node name="PostL" type="ColorRect" parent="LowRockPlatform"]
+visible = false
+offset_left = -66.0
+offset_top = 12.0
+offset_right = -52.0
+offset_bottom = 90.0
+color = Color(0.16, 0.13, 0.11, 1)
+
+[node name="PostR" type="ColorRect" parent="LowRockPlatform"]
+visible = false
+offset_left = 52.0
+offset_top = 12.0
+offset_right = 66.0
+offset_bottom = 90.0
+color = Color(0.16, 0.13, 0.11, 1)
+
+[node name="MountainHutProp" type="Node2D" parent="."]
+position = Vector2(410, 818)
+z_index = -2
+
+[node name="ArtSprite" type="Sprite2D" parent="MountainHutProp"]
+visible = false
+position = Vector2(0, -135)
+
+[node name="Placeholder" type="Node2D" parent="MountainHutProp"]
+
+[node name="Walls" type="ColorRect" parent="MountainHutProp/Placeholder"]
+offset_left = -165.0
+offset_top = -170.0
+offset_right = 165.0
+color = Color(0.24, 0.18, 0.14, 1)
+
+[node name="ShojiGlow" type="ColorRect" parent="MountainHutProp/Placeholder"]
+offset_left = -45.0
+offset_top = -126.0
+offset_right = 75.0
+offset_bottom = -8.0
+color = Color(0.92, 0.72, 0.42, 0.85)
+
+[node name="ShojiFrame" type="ColorRect" parent="MountainHutProp/Placeholder"]
+offset_left = 12.0
+offset_top = -126.0
+offset_right = 18.0
+offset_bottom = -8.0
+color = Color(0.16, 0.12, 0.09, 1)
+
+[node name="Engawa" type="ColorRect" parent="MountainHutProp/Placeholder"]
+offset_left = -182.0
+offset_top = -16.0
+offset_right = 182.0
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="Roof" type="Polygon2D" parent="MountainHutProp/Placeholder"]
+color = Color(0.17, 0.15, 0.12, 1)
+polygon = PackedVector2Array(-218, -162, 0, -285, 218, -162, 198, -150, -198, -150)
+
+[node name="LanternLeft" type="Sprite2D" parent="."]
+position = Vector2(780, 733)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("5_lantern")
+
+[node name="LanternRight" type="Sprite2D" parent="."]
+position = Vector2(1835, 738)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5_lantern")
+
+[node name="SojiroNPC" type="CharacterBody2D" parent="."]
+position = Vector2(930, 816)
+collision_layer = 8
+script = ExtResource("9_sojiro")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SojiroNPC"]
+position = Vector2(0, -61)
+shape = SubResource("RectangleShape2D_sojiro_body")
+
+[node name="HurtboxComponent" type="Area2D" parent="SojiroNPC"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("10_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SojiroNPC/HurtboxComponent"]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_sojiro_hurt")
+
+[node name="Visual" type="Node2D" parent="SojiroNPC"]
+
+[node name="ArtSprite" type="Sprite2D" parent="SojiroNPC/Visual"]
+visible = false
+position = Vector2(0, -68)
+
+[node name="AttackHitbox" type="Area2D" parent="SojiroNPC/Visual"]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("11_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SojiroNPC/Visual/AttackHitbox"]
+position = Vector2(-58, -58)
+shape = SubResource("RectangleShape2D_sojiro_staff")
+
+[node name="Placeholder" type="Node2D" parent="SojiroNPC/Visual"]
+
+[node name="Staff" type="ColorRect" parent="SojiroNPC/Visual/Placeholder"]
+offset_left = -30.0
+offset_top = -128.0
+offset_right = -24.0
+color = Color(0.32, 0.24, 0.16, 1)
+
+[node name="OfudaTag" type="ColorRect" parent="SojiroNPC/Visual/Placeholder"]
+offset_left = -35.0
+offset_top = -108.0
+offset_right = -21.0
+offset_bottom = -82.0
+color = Color(0.92, 0.87, 0.74, 1)
+
+[node name="Cloak" type="Polygon2D" parent="SojiroNPC/Visual/Placeholder"]
+color = Color(0.24, 0.27, 0.31, 1)
+polygon = PackedVector2Array(-20, -96, 20, -96, 30, -8, -28, -8)
+
+[node name="Head" type="Polygon2D" parent="SojiroNPC/Visual/Placeholder"]
+color = Color(0.76, 0.68, 0.56, 1)
+polygon = PackedVector2Array(-10, -114, 10, -114, 8, -96, -8, -96)
+
+[node name="EyeGlint" type="ColorRect" parent="SojiroNPC/Visual/Placeholder"]
+offset_left = -8.0
+offset_top = -108.0
+offset_right = -3.0
+offset_bottom = -104.0
+color = Color(0.98, 0.74, 0.28, 1)
+
+[node name="SedgeHat" type="Polygon2D" parent="SojiroNPC/Visual/Placeholder"]
+color = Color(0.62, 0.52, 0.34, 1)
+polygon = PackedVector2Array(-42, -108, 0, -138, 42, -108)
+
+[node name="NameLabel" type="Label" parent="SojiroNPC"]
+offset_left = -60.0
+offset_top = -168.0
+offset_right = 60.0
+offset_bottom = -144.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 16
+text = "Sōjirō"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="SojiroNPC"]
+visible = false
+offset_left = -90.0
+offset_top = -194.0
+offset_right = 90.0
+offset_bottom = -170.0
+theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.98)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 15
+text = "[E] Bicara"
+horizontal_alignment = 1
+
+[node name="InteractArea" type="Area2D" parent="SojiroNPC"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SojiroNPC/InteractArea"]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="ExitGate" type="Node2D" parent="."]
+position = Vector2(2005, 816)
+
+[node name="GateLeft" type="ColorRect" parent="ExitGate"]
+offset_left = -64.0
+offset_top = -220.0
+offset_right = -44.0
+color = Color(0.32, 0.14, 0.12, 1)
+
+[node name="GateRight" type="ColorRect" parent="ExitGate"]
+offset_left = 44.0
+offset_top = -220.0
+offset_right = 64.0
+color = Color(0.32, 0.14, 0.12, 1)
+
+[node name="GateTop" type="ColorRect" parent="ExitGate"]
+offset_left = -92.0
+offset_top = -232.0
+offset_right = 92.0
+offset_bottom = -208.0
+color = Color(0.28, 0.12, 0.1, 1)
+
+[node name="GateSub" type="ColorRect" parent="ExitGate"]
+offset_left = -74.0
+offset_top = -184.0
+offset_right = 74.0
+offset_bottom = -170.0
+color = Color(0.28, 0.12, 0.1, 1)
+
+[node name="SignLabel" type="Label" parent="ExitGate"]
+offset_left = -100.0
+offset_top = -268.0
+offset_right = 100.0
+offset_bottom = -242.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 16
+text = "→ Desa Terbakar"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="ExitGate"]
+visible = false
+offset_left = -160.0
+offset_top = -296.0
+offset_right = 160.0
+offset_bottom = -270.0
+theme_override_colors/font_color = Color(1, 0.88, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.98)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 15
+text = "[E] Turun ke Desa Terbakar"
+horizontal_alignment = 1
+
+[node name="InteractArea" type="Area2D" parent="ExitGate"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitGate/InteractArea"]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="TrainingDummy" parent="." instance=ExtResource("3_dummy")]
+position = Vector2(1180, 776)
+passive_mode = true
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(460, 774)
+
+[node name="Camera2D" parent="Player"]
+zoom = Vector2(1.35, 1.35)
+limit_left = 0
+limit_right = 2200
+limit_bottom = 928
+
+[node name="DamageNumberPool" type="Node2D" parent="."]
+script = ExtResource("13_dpool")
+number_scene = ExtResource("14_dnum")
+
+[node name="GameHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="BossHealthBar" parent="." instance=ExtResource("12_bhud")]
+
+[node name="PrologueUI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ChecklistLabel" type="Label" parent="PrologueUI"]
+anchors_preset = -1
+anchor_left = 0.72
+anchor_top = 0.08
+anchor_right = 0.98
+anchor_bottom = 0.34
+theme_override_colors/font_color = Color(0.98, 0.94, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.96)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 16
+text = "Latihan Sōjirō"
+horizontal_alignment = 2
+
+[node name="DialogRoot" type="PanelContainer" parent="PrologueUI"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.72
+anchor_right = 0.88
+anchor_bottom = 0.9
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog_wash")
+
+[node name="DialogMargin" type="MarginContainer" parent="PrologueUI/DialogRoot"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 14
+
+[node name="DialogText" type="Label" parent="PrologueUI/DialogRoot/DialogMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.03, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 21
+text = "Dialog"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DialogHint" type="Label" parent="PrologueUI/DialogRoot/DialogMargin"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.88, 0.76, 0.52, 0.95)
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 14
+text = "[E / Space] Lanjut"

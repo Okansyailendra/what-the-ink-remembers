@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ccgymn8x5qmi3"]
+
+[ext_resource type="Script" uid="uid://db5d34tfb8udb" path="res://scripts/combat/projectile.gd" id="1_qwvxs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gukqa"]
+size = Vector2(18, 18)
+
+[node name="Projectile" type="Area2D" unique_id=1737455873]
+collision_layer = 256
+collision_mask = 33
+script = ExtResource("1_qwvxs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1728707025]
+shape = SubResource("RectangleShape2D_gukqa")
+
+[node name="VisualRect" type="ColorRect" parent="." unique_id=474802765]
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
+color = Color(0.28, 0.45, 0.96, 1)

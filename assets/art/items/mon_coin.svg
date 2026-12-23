@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <title>Untitled-3</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <circle id="CoinOuter" cx="128" cy="128" r="100" fill="#c69749" stroke="#1d1b18" stroke-width="8" stroke-miterlimit="10"/>
+    <circle id="CoinInnerRim" cx="128" cy="128" r="82" fill="none" stroke="#8c6528" stroke-width="5" stroke-miterlimit="10"/>
+    <path id="CenterHole" d="M100 98 L156 98 C157.105 98 158 98.895 158 100 L158 156 C158 157.105 157.105 158 156 158 L100 158 C98.895 158 98 157.105 98 156 L98 100 C98 98.895 98.895 98 100 98 Z" fill="#2b2622" stroke="#1d1b18" stroke-width="6" stroke-miterlimit="10"/>
+  </g>
+</svg>

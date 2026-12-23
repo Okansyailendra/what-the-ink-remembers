@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://b8glprij6xd8p"]
+
+[ext_resource type="Script" uid="uid://byxn32578s6u4" path="res://scripts/world/pogo_spikes.gd" id="1_oasih"]
+[ext_resource type="Script" uid="uid://dkvda4l0p8h6y" path="res://scripts/combat/hurtbox_component.gd" id="2_al34r"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="3_tqrcm"]
+[ext_resource type="Script" uid="uid://djessf0epti5n" path="res://scripts/combat/damage_number_pool.gd" id="4_gvk7v"]
+[ext_resource type="PackedScene" uid="uid://wvftfwjpb6dn" path="res://scenes/fx/damage_number.tscn" id="5_fw064"]
+[ext_resource type="PackedScene" uid="uid://cdpdicumqf58y" path="res://scenes/player/player.tscn" id="6_c46ms"]
+[ext_resource type="PackedScene" uid="uid://cxwrpvdq5sqoy" path="res://scenes/enemies/training_dummy.tscn" id="7_1alml"]
+[ext_resource type="PackedScene" uid="uid://b6uh4er2d4bhu" path="res://scenes/ui/debug_hud.tscn" id="8_tlhkl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gub4c"]
+size = Vector2(3200, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6ubi"]
+size = Vector2(80, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bgmi"]
+size = Vector2(80, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujxwv"]
+size = Vector2(260, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ajrk"]
+size = Vector2(280, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dyjf2"]
+size = Vector2(220, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57gid"]
+size = Vector2(208, 20)
+
+[node name="GreyboxArena" type="Node2D" unique_id=1767131694]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=634391936]
+layer = -1
+
+[node name="BgRect" type="ColorRect" parent="BackgroundLayer" unique_id=1337376788]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14, 0.14, 0.16, 1)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=712601988]
+position = Vector2(960, 860)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=444533120]
+shape = SubResource("RectangleShape2D_gub4c")
+
+[node name="Visual" type="ColorRect" parent="Ground" unique_id=1243124825]
+offset_left = -1600.0
+offset_top = -80.0
+offset_right = 1600.0
+offset_bottom = 80.0
+color = Color(0.24, 0.23, 0.25, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=351123347]
+position = Vector2(-420, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=468026954]
+shape = SubResource("RectangleShape2D_w6ubi")
+
+[node name="Visual" type="ColorRect" parent="LeftWall" unique_id=1163615504]
+offset_left = -40.0
+offset_top = -500.0
+offset_right = 40.0
+offset_bottom = 500.0
+color = Color(0.22, 0.21, 0.23, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=2140569155]
+position = Vector2(2340, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1818107403]
+shape = SubResource("RectangleShape2D_6bgmi")
+
+[node name="Visual" type="ColorRect" parent="RightWall" unique_id=848482993]
+offset_left = -40.0
+offset_top = -500.0
+offset_right = 40.0
+offset_bottom = 500.0
+color = Color(0.22, 0.21, 0.23, 1)
+
+[node name="LowPlatform" type="StaticBody2D" parent="." unique_id=1197481289]
+position = Vector2(650, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowPlatform" unique_id=858002980]
+shape = SubResource("RectangleShape2D_ujxwv")
+
+[node name="Visual" type="ColorRect" parent="LowPlatform" unique_id=77887100]
+offset_left = -130.0
+offset_top = -14.0
+offset_right = 130.0
+offset_bottom = 14.0
+color = Color(0.32, 0.31, 0.34, 1)
+
+[node name="HighPlatform" type="StaticBody2D" parent="." unique_id=1514493781]
+position = Vector2(1060, 490)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighPlatform" unique_id=2022626911]
+shape = SubResource("RectangleShape2D_3ajrk")
+
+[node name="Visual" type="ColorRect" parent="HighPlatform" unique_id=423857279]
+offset_left = -140.0
+offset_top = -14.0
+offset_right = 140.0
+offset_bottom = 14.0
+color = Color(0.32, 0.31, 0.34, 1)
+
+[node name="PogoSpikes" type="Node2D" parent="." unique_id=1272273798]
+position = Vector2(1060, 765)
+script = ExtResource("1_oasih")
+
+[node name="Visual" type="ColorRect" parent="PogoSpikes" unique_id=700997134]
+offset_left = -110.0
+offset_top = -15.0
+offset_right = 110.0
+offset_bottom = 15.0
+color = Color(0.88, 0.26, 0.24, 1)
+
+[node name="Label" type="Label" parent="PogoSpikes" unique_id=1772436190]
+offset_left = -90.0
+offset_top = -42.0
+offset_right = -89.0
+offset_bottom = -19.0
+text = "DURI (Pogo ke bawah!)"
+
+[node name="PogoHurtbox" type="Area2D" parent="PogoSpikes" unique_id=822871992]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_al34r")
+grants_tenaga_on_hit = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PogoSpikes/PogoHurtbox" unique_id=729128828]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_dyjf2")
+
+[node name="HazardHitbox" type="Area2D" parent="PogoSpikes" unique_id=1215206953]
+collision_layer = 64
+collision_mask = 32
+monitoring = false
+script = ExtResource("3_tqrcm")
+reset_target_on_exit = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PogoSpikes/HazardHitbox" unique_id=391303992]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_57gid")
+
+[node name="DamageNumberPool" type="Node2D" parent="." unique_id=588249188]
+script = ExtResource("4_gvk7v")
+number_scene = ExtResource("5_fw064")
+
+[node name="Player" parent="." unique_id=705086992 instance=ExtResource("6_c46ms")]
+position = Vector2(380, 720)
+
+[node name="TrainingDummy" parent="." unique_id=2105920538 instance=ExtResource("7_1alml")]
+position = Vector2(1520, 710)
+
+[node name="DebugHUD" parent="." unique_id=2124731234 instance=ExtResource("8_tlhkl")]

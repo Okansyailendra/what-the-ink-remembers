@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" uid="uid://cb8d0wv25eq5i" path="res://scripts/bosses/boss_phase_data.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/bosses/oni_phase_1.tres" id="2_ph1"]
+[ext_resource type="Resource" path="res://data/bosses/oni_phase_2.tres" id="3_ph2"]
+[ext_resource type="Resource" path="res://data/bosses/oni_phase_3.tres" id="4_ph3"]
+[ext_resource type="Script" uid="uid://bqluxcwfmgexv" path="res://scripts/bosses/boss_data.gd" id="5_bd"]
+
+[resource]
+script = ExtResource("5_bd")
+id = &"boss_01_oni"
+display_name = "Oni Penjaga Desa"
+region_name = "Desa Terbakar"
+max_hp = 1500
+body_size = Vector2(106, 168)
+phases = Array[ExtResource("1_bp")]([ExtResource("2_ph1"), ExtResource("3_ph2"), ExtResource("4_ph3")])
+intro_duration = 0.95
+decision_delay = 0.35
+weakness_type = 1
+weakness_stagger_duration = 3.0
+weakness_damage_multiplier = 1.75
+body_part_id = &"right_arm"
+weapon_id = &"forged_oni_kanabo"
+memory_id = &"memory_01_village"
+letter_id = &"sayo_letter_01"

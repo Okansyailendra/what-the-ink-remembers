@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://drt3py6o168ol"]
+
+[ext_resource type="Script" uid="uid://qm56tlfqu7eo" path="res://scripts/ui/boss_health_bar.gd" id="1_70265"]
+[ext_resource type="Texture2D" path="res://assets/art/bosses/oni/oni_kanabo_forged.png" id="2_kanabo"]
+[ext_resource type="Texture2D" path="res://assets/art/story/memory_01_village.png" id="3_mem1"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/boss_brush_bg.png" id="4_boss_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/boss_brush_lag.png" id="5_boss_lag"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/boss_brush_fill.png" id="6_boss_fill"]
+
+[sub_resource type="SystemFont" id="SystemFont_edo_serif"]
+font_names = PackedStringArray("Liberation Serif", "FreeSerif", "Noto Serif", "Georgia", "serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_washi"]
+bg_color = Color(0.14, 0.12, 0.11, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.72, 0.45, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="BossHealthBar" type="CanvasLayer" unique_id=11032469]
+script = ExtResource("1_70265")
+
+[node name="RootContainer" type="Control" parent="." unique_id=1115945088]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 0.255
+anchor_top = 0.875
+anchor_right = 0.805
+anchor_bottom = 0.965
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootContainer" unique_id=1571908181]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootContainer/VBoxContainer" unique_id=1475077028]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BossNameLabel" type="Label" parent="RootContainer/VBoxContainer/HeaderRow" unique_id=1567028146]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.99, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.03, 0.98)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 25
+text = "Oni Penjaga Desa"
+
+[node name="PhaseLabel" type="Label" parent="RootContainer/VBoxContainer/HeaderRow" unique_id=385357271]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.9, 0.78, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.03, 0.96)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 18
+text = "Fase I"
+
+[node name="HPStack" type="Control" parent="RootContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+
+[node name="HPLagBar" type="TextureProgressBar" parent="RootContainer/VBoxContainer/HPStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1500.0
+value = 1500.0
+nine_patch_stretch = true
+texture_under = ExtResource("4_boss_bg")
+texture_progress = ExtResource("5_boss_lag")
+
+[node name="HPBar" type="TextureProgressBar" parent="RootContainer/VBoxContainer/HPStack" unique_id=848243172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1500.0
+value = 1500.0
+nine_patch_stretch = true
+texture_progress = ExtResource("6_boss_fill")
+
+[node name="HPValueLabel" type="Label" parent="RootContainer/VBoxContainer/HPStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.03, 0.98)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 19
+text = "1500 / 1500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RewardBannerLabel" type="Label" parent="." unique_id=167966825]
+visible = false
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.08
+anchor_right = 0.82
+anchor_bottom = 0.22
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="StoryPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.24
+anchor_right = 0.8
+anchor_bottom = 0.82
+theme_override_styles/panel = SubResource("StyleBoxFlat_washi")
+
+[node name="Margin" type="MarginContainer" parent="StoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="StoryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MediaRow" type="HBoxContainer" parent="StoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="MemoryArt" type="TextureRect" parent="StoryPanel/Margin/VBox/MediaRow"]
+custom_minimum_size = Vector2(360, 180)
+layout_mode = 2
+texture = ExtResource("3_mem1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeaponIcon" type="TextureRect" parent="StoryPanel/Margin/VBox/MediaRow"]
+custom_minimum_size = Vector2(280, 100)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_kanabo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StoryText" type="Label" parent="StoryPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 21
+text = "Ingatan 1"
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="StoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CloseButton" type="Button" parent="StoryPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Lanjut Menjelajah"
+
+[node name="MenuButton" type="Button" parent="StoryPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Kembali ke Menu"

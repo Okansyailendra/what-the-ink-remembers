@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3 uid="uid://cbvu0pj3iqogt"]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_0doyj"]
+
+[resource]
+script = ExtResource("1_0doyj")
+pattern_id = &"test_indigo_shot"
+display_name = "Proyektil Tinta (Biru Indigo)"
+attack_kind = 3
+telegraph_type = 2
+telegraph_duration = 0.55
+knockback = Vector2(240, -180)
+damage = 12
+active_duration = 0.25
+recover_duration = 0.6
+projectile_count = 2
+projectile_spread_deg = 14.0
+selection_weight = 1.1
+min_phase = 2

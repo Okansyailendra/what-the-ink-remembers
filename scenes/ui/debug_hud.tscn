@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b6uh4er2d4bhu"]
+
+[ext_resource type="Script" uid="uid://bwid06q4oybw3" path="res://scripts/ui/debug_hud.gd" id="1_b7bo0"]
+
+[node name="DebugHUD" type="CanvasLayer" unique_id=2124731234]
+script = ExtResource("1_b7bo0")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=257516860]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 900.0
+offset_bottom = 210.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=836745251]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=2112648365]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HPLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1434744]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Ruas Tinta (HP): 5 / 5"
+
+[node name="HyotanLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=463322174]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Hyotan: 3 / 3"
+
+[node name="TenagaLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1462025493]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tenaga: 0 / 99"
+
+[node name="KegareLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1504263468]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Kegare: 0 / 100"
+
+[node name="StateLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1807711843]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "State: IDLE"
+
+[node name="ControlsLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=2046200485]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Controls..."

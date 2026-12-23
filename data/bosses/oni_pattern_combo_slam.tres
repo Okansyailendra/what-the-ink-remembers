@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_ap"]
+
+[resource]
+script = ExtResource("1_ap")
+pattern_id = &"oni_combo_3"
+display_name = "Kombo Gada Beruntun"
+attack_kind = 0
+telegraph_type = 0
+telegraph_duration = 0.48
+hitbox_size = Vector2(145, 120)
+hitbox_offset = Vector2(98, 8)
+damage = 20
+active_duration = 0.22
+recover_duration = 0.55
+selection_weight = 1.4
+min_phase = 3
+max_phase = 3
+combo_chain_count = 3

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="WashiPaper" d="M172 56 L340 56 C343.314 56 346 58.686 346 62 L346 450 C346 453.314 343.314 456 340 456 L172 456 C168.686 456 166 453.314 166 450 L166 62 C166 58.686 168.686 56 172 56 Z" fill="#f4ebd7" stroke="#1d1b18" stroke-width="5" stroke-miterlimit="10"/>
+    <path id="VermilionBorder" d="M186 76 L326 76 C327.105 76 328 76.895 328 78 L328 434 C328 435.105 327.105 436 326 436 L186 436 C184.895 436 184 435.105 184 434 L184 78 C184 76.895 184.895 76 186 76 Z" fill="none" stroke="#c93b2b" stroke-width="4" stroke-miterlimit="10"/>
+    <path id="TopSeal" d="M230 104 L282 104 C284.209 104 286 105.791 286 108 L286 160 C286 162.209 284.209 164 282 164 L230 164 C227.791 164 226 162.209 226 160 L226 108 C226 105.791 227.791 104 230 104 Z" fill="#c93b2b" stroke="#1d1b18" stroke-width="2" stroke-miterlimit="10"/>
+    <path id="SumiBrushCalligraphy" d="M218 195 L294 195 M256 180 L256 365 M212 242 C241.333 231.333 270.667 231.333 300 242 M224 295 L288 282 M220 335 C244 348.333 268.667 346.667 294 330" fill="none" stroke="#1d1b18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="TieHole" cx="256" cy="70" r="8" fill="#1d1b18"/>
+  </g>
+</svg>

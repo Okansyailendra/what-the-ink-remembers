@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://bx3jf4klj37hp"]
+
+[ext_resource type="Script" uid="uid://c3eoh24astsk2" path="res://scripts/world/boss_arena_controller.gd" id="1_8texh"]
+[ext_resource type="Script" uid="uid://dxobknprdvrrj" path="res://scripts/world/arena_pillar.gd" id="2_wyjbj"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="3_yjxrr"]
+[ext_resource type="Script" uid="uid://b7onds3jjqlqq" path="res://scripts/world/shrine_checkpoint.gd" id="4_l7s8c"]
+[ext_resource type="Script" uid="uid://djessf0epti5n" path="res://scripts/combat/damage_number_pool.gd" id="5_cb5ev"]
+[ext_resource type="PackedScene" uid="uid://wvftfwjpb6dn" path="res://scenes/fx/damage_number.tscn" id="6_hcdx5"]
+[ext_resource type="Script" uid="uid://d13eyjqxk6urq" path="res://scripts/combat/projectile_pool.gd" id="7_st1gs"]
+[ext_resource type="PackedScene" uid="uid://ccgymn8x5qmi3" path="res://scenes/fx/projectile.tscn" id="8_8ud7m"]
+[ext_resource type="PackedScene" uid="uid://cdpdicumqf58y" path="res://scenes/player/player.tscn" id="9_nivu8"]
+[ext_resource type="PackedScene" uid="uid://c50ygv2w4w3ws" path="res://scenes/bosses/test_boss.tscn" id="10_1afvc"]
+[ext_resource type="PackedScene" uid="uid://b6uh4er2d4bhu" path="res://scenes/ui/debug_hud.tscn" id="11_yn6ys"]
+[ext_resource type="PackedScene" uid="uid://drt3py6o168ol" path="res://scenes/ui/boss_health_bar.tscn" id="12_xisfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kw526"]
+size = Vector2(2800, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1k6pg"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8861"]
+size = Vector2(80, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4sdvq"]
+size = Vector2(200, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8d13t"]
+size = Vector2(200, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8texh"]
+size = Vector2(52, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_425qv"]
+size = Vector2(36, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_im5rs"]
+size = Vector2(36, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_byjj6"]
+size = Vector2(140, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65yf3"]
+size = Vector2(280, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpqnw"]
+size = Vector2(80, 100)
+
+[node name="TestBossArena" type="Node2D" unique_id=1808763688]
+script = ExtResource("1_8texh")
+boss_node_path = NodePath("./TestBoss")
+health_bar_path = NodePath("./BossHealthBar")
+shrine_path = NodePath("./ShrineCheckpoint")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1140283311]
+layer = -1
+
+[node name="BgRect" type="ColorRect" parent="BackgroundLayer" unique_id=1332251903]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14, 0.14, 0.16, 1)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=463360877]
+position = Vector2(960, 860)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=121087234]
+shape = SubResource("RectangleShape2D_kw526")
+
+[node name="Visual" type="ColorRect" parent="Ground" unique_id=1369007547]
+offset_left = -1400.0
+offset_top = -80.0
+offset_right = 1400.0
+offset_bottom = 80.0
+color = Color(0.24, 0.23, 0.25, 1)
+
+[node name="LeftBoundaryWall" type="StaticBody2D" parent="." unique_id=141823848]
+position = Vector2(-140, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundaryWall" unique_id=763019278]
+shape = SubResource("RectangleShape2D_1k6pg")
+
+[node name="Visual" type="ColorRect" parent="LeftBoundaryWall" unique_id=1295646061]
+offset_left = -40.0
+offset_top = -450.0
+offset_right = 40.0
+offset_bottom = 450.0
+color = Color(0.21, 0.2, 0.22, 1)
+
+[node name="RightBoundaryWall" type="StaticBody2D" parent="." unique_id=352758899]
+position = Vector2(2160, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundaryWall" unique_id=915411325]
+shape = SubResource("RectangleShape2D_h8861")
+
+[node name="Visual" type="ColorRect" parent="RightBoundaryWall" unique_id=1019932918]
+offset_left = -40.0
+offset_top = -450.0
+offset_right = 40.0
+offset_bottom = 450.0
+color = Color(0.21, 0.2, 0.22, 1)
+
+[node name="ArenaPlatformLeft" type="StaticBody2D" parent="." unique_id=221434464]
+position = Vector2(740, 685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPlatformLeft" unique_id=1289601941]
+shape = SubResource("RectangleShape2D_4sdvq")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="ArenaPlatformLeft" unique_id=71661784]
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 100.0
+offset_bottom = 12.0
+color = Color(0.32, 0.31, 0.34, 1)
+
+[node name="ArenaPlatformRight" type="StaticBody2D" parent="." unique_id=1119878062]
+position = Vector2(1260, 685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPlatformRight" unique_id=79644529]
+shape = SubResource("RectangleShape2D_8d13t")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="ArenaPlatformRight" unique_id=2093873438]
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 100.0
+offset_bottom = 12.0
+color = Color(0.32, 0.31, 0.34, 1)
+
+[node name="ArenaPillar" type="StaticBody2D" parent="." unique_id=703649472]
+position = Vector2(960, 725)
+script = ExtResource("2_wyjbj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaPillar" unique_id=200348612]
+shape = SubResource("RectangleShape2D_8texh")
+
+[node name="Visual" type="ColorRect" parent="ArenaPillar" unique_id=1506492050]
+offset_left = -26.0
+offset_top = -55.0
+offset_right = 26.0
+offset_bottom = 55.0
+color = Color(0.45, 0.36, 0.28, 1)
+
+[node name="Label" type="Label" parent="ArenaPillar" unique_id=642750596]
+offset_left = -46.0
+offset_top = -84.0
+offset_right = -45.0
+offset_bottom = -61.0
+text = "PILAR ARENA"
+
+[node name="EntranceDoor" type="StaticBody2D" parent="." unique_id=1870204255]
+position = Vector2(520, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceDoor" unique_id=1129715448]
+shape = SubResource("RectangleShape2D_425qv")
+
+[node name="Visual" type="ColorRect" parent="EntranceDoor" unique_id=476481919]
+offset_left = -18.0
+offset_top = -160.0
+offset_right = 18.0
+offset_bottom = 160.0
+color = Color(0.75, 0.28, 0.22, 0.9)
+
+[node name="ExitDoor" type="StaticBody2D" parent="." unique_id=1574552202]
+position = Vector2(1860, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=470007006]
+shape = SubResource("RectangleShape2D_im5rs")
+
+[node name="Visual" type="ColorRect" parent="ExitDoor" unique_id=2062801978]
+offset_left = -18.0
+offset_top = -160.0
+offset_right = 18.0
+offset_bottom = 160.0
+color = Color(0.75, 0.28, 0.22, 0.9)
+
+[node name="EntryTrigger" type="Area2D" parent="." unique_id=1937352367]
+position = Vector2(670, 640)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntryTrigger" unique_id=984512976]
+shape = SubResource("RectangleShape2D_byjj6")
+
+[node name="ArenaHazardZone" type="Area2D" parent="." unique_id=1115776293]
+position = Vector2(1460, 766)
+collision_layer = 64
+collision_mask = 32
+monitoring = false
+script = ExtResource("3_yjxrr")
+reset_target_on_exit = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaHazardZone" unique_id=307827986]
+shape = SubResource("RectangleShape2D_65yf3")
+
+[node name="Visual" type="ColorRect" parent="ArenaHazardZone" unique_id=1452480192]
+offset_left = -140.0
+offset_top = -14.0
+offset_right = 140.0
+offset_bottom = 14.0
+color = Color(0.95, 0.35, 0.15, 0.85)
+
+[node name="ShrineCheckpoint" type="Area2D" parent="." unique_id=1924747556]
+position = Vector2(340, 730)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_l7s8c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShrineCheckpoint" unique_id=1095656782]
+shape = SubResource("RectangleShape2D_gpqnw")
+
+[node name="Visual" type="ColorRect" parent="ShrineCheckpoint" unique_id=696748571]
+offset_left = -24.0
+offset_top = -50.0
+offset_right = 24.0
+offset_bottom = 50.0
+color = Color(0.45, 0.75, 0.55, 1)
+
+[node name="PromptLabel" type="Label" parent="ShrineCheckpoint" unique_id=30785936]
+visible = false
+offset_left = -110.0
+offset_top = -86.0
+offset_right = -109.0
+offset_bottom = -63.0
+text = "Tekan [E] Istirahat di Kuil"
+
+[node name="DamageNumberPool" type="Node2D" parent="." unique_id=47540516]
+script = ExtResource("5_cb5ev")
+number_scene = ExtResource("6_hcdx5")
+
+[node name="ProjectilePool" type="Node2D" parent="." unique_id=871069013]
+script = ExtResource("7_st1gs")
+projectile_scene = ExtResource("8_8ud7m")
+
+[node name="ArenaStatusLabel" type="Label" parent="." unique_id=318862974]
+offset_left = 620.0
+offset_top = 380.0
+offset_right = 970.0
+offset_bottom = 408.0
+theme_override_font_sizes/font_size = 20
+text = "Masuk arena untuk memulai Bos Uji"
+
+[node name="Player" parent="." unique_id=705086992 instance=ExtResource("9_nivu8")]
+position = Vector2(180, 720)
+
+[node name="TestBoss" parent="." unique_id=1744741143 instance=ExtResource("10_1afvc")]
+position = Vector2(1520, 700)
+
+[node name="DebugHUD" parent="." unique_id=2124731234 instance=ExtResource("11_yn6ys")]
+
+[node name="BossHealthBar" parent="." unique_id=11032469 instance=ExtResource("12_xisfs")]

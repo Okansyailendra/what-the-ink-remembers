@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ko_oni.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox_component.gd" id="2_hurt"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/desa_terbakar/skeleton_soldier.png" id="3_spr"]
+[ext_resource type="Texture2D" path="res://assets/art/fx/ink_slash.png" id="4_slash"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox_component.gd" id="5_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(46, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(54, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spear"]
+size = Vector2(92, 42)
+
+[node name="SkeletonSoldier" type="CharacterBody2D"]
+collision_layer = 8
+script = ExtResource("1_enemy")
+max_hp = 50
+attack_damage = 14
+patrol_speed = 95.0
+chase_speed = 165.0
+attack_range = 114.0
+telegraph_duration = 0.6
+attack_cooldown = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -4)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("3_spr")
+flip_h = true
+
+[node name="TelegraphBadge" type="ColorRect" parent="VisualRoot"]
+visible = false
+offset_left = -20.0
+offset_top = -54.0
+offset_right = 20.0
+offset_bottom = -44.0
+color = Color(1, 0.85, 0.22, 1)
+
+[node name="SlashSprite" type="Sprite2D" parent="VisualRoot"]
+visible = false
+position = Vector2(58, -4)
+scale = Vector2(0.18, 0.12)
+texture = ExtResource("4_slash")
+
+[node name="AttackHitbox" type="Area2D" parent="VisualRoot"]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("5_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/AttackHitbox"]
+position = Vector2(58, -4)
+shape = SubResource("RectangleShape2D_spear")

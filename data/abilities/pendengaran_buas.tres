@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"pendengaran_buas"
+display_name = "Pendengaran Buas"
+mode = 0
+resource_type = 1
+cost = 10.0
+cooldown = 0.0
+damage = 15
+duration = 0.0
+description = "Deteksi musuh/jebakan radius 12m dan ledakan suara 15 dmg area (+10 Kegare)."
+effect_tags = Array[StringName]([&"reveal_hidden_12m", &"sonic_aoe"])
+grants_movement = Array[StringName]([])

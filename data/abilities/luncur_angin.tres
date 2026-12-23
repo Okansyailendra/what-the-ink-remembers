@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"luncur_angin"
+display_name = "Luncur Angin"
+mode = 1
+resource_type = 0
+cost = 0.0
+cooldown = 5.0
+damage = 20
+duration = 0.0
+description = "Glide tanpa batas dan serangan menukik 20 dmg (CD 5s)."
+effect_tags = Array[StringName]([&"dive_attack"])
+grants_movement = Array[StringName]([&"can_glide"])

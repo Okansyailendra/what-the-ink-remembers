@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3 uid="uid://dt0s1ahw32kp5"]
+
+[ext_resource type="Script" uid="uid://dprfrsnf1b7c5" path="res://scripts/bosses/attack_pattern.gd" id="1_rqeul"]
+
+[resource]
+script = ExtResource("1_rqeul")
+pattern_id = &"test_swing"
+display_name = "Ayunan Berat (Merah)"
+telegraph_duration = 0.65
+hitbox_size = Vector2(135, 104)
+hitbox_offset = Vector2(88, -8)
+damage = 18
+active_duration = 0.22
+selection_weight = 1.2

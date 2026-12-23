@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"baca_pola"
+display_name = "Baca Pola"
+mode = 1
+resource_type = 2
+cost = 20.0
+cooldown = 15.0
+damage = 0
+duration = 1.2
+description = "Gerak melambat 0.3x selama 1.2s saat serangan merah (20 Tenaga, CD 15s)."
+effect_tags = Array[StringName]([&"slow_time_03x_red"])
+grants_movement = Array[StringName]([])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"jerit_duka"
+display_name = "Jerit Duka"
+mode = 0
+resource_type = 1
+cost = 25.0
+cooldown = 18.0
+damage = 0
+duration = 1.5
+description = "Stun area 1.5s (bos 0.5s) (+25 Kegare, CD 18s)."
+effect_tags = Array[StringName]([&"aoe_stun", &"boss_stun_05s"])
+grants_movement = Array[StringName]([])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"ledakan_naga"
+display_name = "Ledakan Naga"
+mode = 0
+resource_type = 1
+cost = 45.0
+cooldown = 30.0
+damage = 60
+duration = 0.0
+description = "Ledakan area besar 60 dmg (+45 Kegare, CD 30s)."
+effect_tags = Array[StringName]([&"large_aoe"])
+grants_movement = Array[StringName]([])

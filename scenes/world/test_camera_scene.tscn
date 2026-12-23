@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccnn5hin5hfv5"]
+
+[node name="TestCameraScene" type="Node2D" unique_id=1383715439]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=816891206]
+position_smoothing_enabled = true

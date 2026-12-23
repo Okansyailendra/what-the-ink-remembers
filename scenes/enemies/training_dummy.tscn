@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cxwrpvdq5sqoy"]
+
+[ext_resource type="Script" uid="uid://572kyucnnyuj" path="res://scripts/enemies/training_dummy.gd" id="1_du35q"]
+[ext_resource type="Script" uid="uid://dkvda4l0p8h6y" path="res://scripts/combat/hurtbox_component.gd" id="2_oypjc"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="3_mn3ee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyexh"]
+size = Vector2(48, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07ohk"]
+size = Vector2(54, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hgpl1"]
+size = Vector2(74, 48)
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=2105920538]
+collision_layer = 8
+script = ExtResource("1_du35q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1388625240]
+shape = SubResource("RectangleShape2D_jyexh")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1956923371]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_oypjc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1781782423]
+shape = SubResource("RectangleShape2D_07ohk")
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=208449335]
+
+[node name="BodyRect" type="ColorRect" parent="VisualRoot" unique_id=968577793]
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = 44.0
+color = Color(0.62, 0.42, 0.38, 1)
+
+[node name="TelegraphRect" type="ColorRect" parent="VisualRoot" unique_id=1034917964]
+visible = false
+offset_left = -28.0
+offset_top = -58.0
+offset_right = 28.0
+offset_bottom = -48.0
+color = Color(1, 0.84, 0.2, 1)
+
+[node name="AttackVisual" type="ColorRect" parent="VisualRoot" unique_id=1636964752]
+visible = false
+offset_left = 24.0
+offset_top = -26.0
+offset_right = 98.0
+offset_bottom = 22.0
+color = Color(1, 0.85, 0.2, 0.85)
+
+[node name="AttackHitbox" type="Area2D" parent="VisualRoot" unique_id=2088797743]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("3_mn3ee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/AttackHitbox" unique_id=615893640]
+position = Vector2(61, -2)
+shape = SubResource("RectangleShape2D_hgpl1")
+
+[node name="HPLabel" type="Label" parent="." unique_id=573706456]
+offset_left = -120.0
+offset_top = -108.0
+offset_right = 120.0
+offset_bottom = -84.0
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.96)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "Dummy HP: 100 / 100"
+horizontal_alignment = 1
+
+[node name="StateLabel" type="Label" parent="." unique_id=834044824]
+offset_left = -120.0
+offset_top = -130.0
+offset_right = 120.0
+offset_bottom = -106.0
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.96)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "SIAGA"
+horizontal_alignment = 1

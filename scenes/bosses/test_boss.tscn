@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c50ygv2w4w3ws"]
+
+[ext_resource type="Script" uid="uid://ducj5kqexc2fb" path="res://scripts/bosses/boss_base.gd" id="1_qbl7o"]
+[ext_resource type="Resource" uid="uid://dkiap88i6spwu" path="res://data/bosses/test_boss_data.tres" id="2_j1cba"]
+[ext_resource type="Script" uid="uid://dkvda4l0p8h6y" path="res://scripts/combat/hurtbox_component.gd" id="3_v6ndk"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="4_yfibr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gubp8"]
+size = Vector2(86, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdyer"]
+size = Vector2(92, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walq5"]
+size = Vector2(120, 90)
+
+[node name="TestBoss" type="CharacterBody2D" unique_id=1744741143]
+collision_layer = 8
+script = ExtResource("1_qbl7o")
+boss_data = ExtResource("2_j1cba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308607878]
+shape = SubResource("RectangleShape2D_gubp8")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1500008556]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_v6ndk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=175221396]
+shape = SubResource("RectangleShape2D_cdyer")
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1115715310]
+
+[node name="BodyRect" type="ColorRect" parent="VisualRoot" unique_id=1433027404]
+offset_left = -43.0
+offset_top = -66.0
+offset_right = 43.0
+offset_bottom = 66.0
+color = Color(0.55, 0.24, 0.22, 1)
+
+[node name="TelegraphRect" type="ColorRect" parent="VisualRoot" unique_id=309181606]
+visible = false
+offset_left = -48.0
+offset_top = -86.0
+offset_right = 48.0
+offset_bottom = -72.0
+color = Color(0.95, 0.22, 0.22, 1)
+
+[node name="WeakpointRect" type="ColorRect" parent="VisualRoot" unique_id=445675080]
+visible = false
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 17.0
+offset_bottom = 17.0
+color = Color(0.35, 1, 0.9, 0.95)
+
+[node name="AttackVisual" type="ColorRect" parent="VisualRoot" unique_id=1949339429]
+visible = false
+offset_left = 25.0
+offset_top = -45.0
+offset_right = 145.0
+offset_bottom = 45.0
+color = Color(0.95, 0.22, 0.22, 0.75)
+
+[node name="AttackHitbox" type="Area2D" parent="VisualRoot" unique_id=614766002]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("4_yfibr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/AttackHitbox" unique_id=1897375517]
+position = Vector2(85, -8)
+shape = SubResource("RectangleShape2D_walq5")
+
+[node name="StateLabel" type="Label" parent="." unique_id=582229909]
+offset_left = -90.0
+offset_top = -116.0
+offset_right = -89.0
+offset_bottom = -93.0
+theme_override_font_sizes/font_size = 18
+text = "Penjaga Uji [IDLE]"

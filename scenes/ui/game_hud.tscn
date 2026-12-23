@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_ghud"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/hanko_life_seal.png" id="2_seal"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/hp_brush_bg.png" id="3_hp_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/hp_brush_lag.png" id="4_hp_lag"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/hp_brush_fill.png" id="5_hp_fill"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/res_brush_bg.png" id="6_res_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/hud_brush/res_brush_fill.png" id="7_res_fill"]
+[ext_resource type="PackedScene" path="res://scenes/ui/body_part_panel.tscn" id="8_bpp"]
+
+[sub_resource type="SystemFont" id="SystemFont_edo_serif"]
+font_names = PackedStringArray("Liberation Serif", "FreeSerif", "Noto Serif", "Georgia", "serif")
+font_weight = 700
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_ghud")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+offset_left = 26.0
+offset_top = 18.0
+offset_right = 920.0
+offset_bottom = 220.0
+
+[node name="MainVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TopCluster" type="HBoxContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="HankoSeal" type="TextureRect" parent="RootMargin/MainVBox/TopCluster"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_seal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarsColumn" type="VBoxContainer" parent="RootMargin/MainVBox/TopCluster"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="HPHeader" type="HBoxContainer" parent="RootMargin/MainVBox/TopCluster/BarsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HPCurrentLabel" type="Label" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.04, 0.98)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 30
+text = "100"
+
+[node name="HPMaxLabel" type="Label" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPHeader"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.88, 0.78, 0.62, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.04, 0.96)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 18
+text = "/ 100"
+
+[node name="Spacer" type="Control" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPHeader"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HyotanRow" type="HBoxContainer" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPHeader"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="HPStack" type="Control" parent="RootMargin/MainVBox/TopCluster/BarsColumn"]
+custom_minimum_size = Vector2(380, 40)
+layout_mode = 2
+
+[node name="HPLagBar" type="TextureProgressBar" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_hp_bg")
+texture_progress = ExtResource("4_hp_lag")
+
+[node name="HPBar" type="TextureProgressBar" parent="RootMargin/MainVBox/TopCluster/BarsColumn/HPStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("5_hp_fill")
+
+[node name="ResourceRow" type="HBoxContainer" parent="RootMargin/MainVBox/TopCluster/BarsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TenagaWrap" type="Control" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow"]
+custom_minimum_size = Vector2(196, 18)
+layout_mode = 2
+
+[node name="TenagaBar" type="TextureProgressBar" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow/TenagaWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 99.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_res_bg")
+texture_progress = ExtResource("7_res_fill")
+tint_progress = Color(0.28, 0.59, 0.84, 0.98)
+
+[node name="TenagaTip" type="Label" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow/TenagaWrap"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 15.0
+offset_right = 88.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.84, 0.92, 0.98, 0.96)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.05, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 11
+text = "Tenaga"
+
+[node name="KegareWrap" type="Control" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow"]
+custom_minimum_size = Vector2(150, 18)
+layout_mode = 2
+
+[node name="KegareBar" type="TextureProgressBar" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow/KegareWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+nine_patch_stretch = true
+texture_under = ExtResource("6_res_bg")
+texture_progress = ExtResource("7_res_fill")
+tint_progress = Color(0.76, 0.21, 0.2, 0.98)
+
+[node name="KegareTip" type="Label" parent="RootMargin/MainVBox/TopCluster/BarsColumn/ResourceRow/KegareWrap"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 15.0
+offset_right = 88.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.98, 0.84, 0.8, 0.96)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.05, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_edo_serif")
+theme_override_font_sizes/font_size = 11
+text = "Kegare"
+
+[node name="StateLabel" type="Label" parent="RootMargin/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.88, 0.94)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.04, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "IDLE"
+
+[node name="BodyPartPanel" parent="." instance=ExtResource("8_bpp")]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"sihir_terarah"
+display_name = "Sihir Terarah"
+mode = 1
+resource_type = 2
+cost = 50.0
+cooldown = 20.0
+damage = 48
+duration = 0.0
+description = "8 jimat pengejar total 48 dmg (50 Tenaga, CD 20s)."
+effect_tags = Array[StringName]([&"homing_8_talismans"])
+grants_movement = Array[StringName]([])

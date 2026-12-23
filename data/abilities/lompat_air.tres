@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"lompat_air"
+display_name = "Lompat Air"
+mode = 0
+resource_type = 1
+cost = 10.0
+cooldown = 0.0
+damage = 18
+duration = 0.0
+description = "Lompat 1.5x, jalan di air dangkal, injak area 18 dmg (+10 Kegare)."
+effect_tags = Array[StringName]([&"jump_boost_150", &"walk_shallow_water"])
+grants_movement = Array[StringName]([])

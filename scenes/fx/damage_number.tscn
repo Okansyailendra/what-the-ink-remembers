@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wvftfwjpb6dn"]
+
+[ext_resource type="Script" uid="uid://br7dij47i3myj" path="res://scripts/combat/damage_number.gd" id="1_f4f1r"]
+
+[node name="DamageNumber" type="Label" unique_id=1704326691]
+z_index = 20
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+script = ExtResource("1_f4f1r")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BodyPartData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/body_part_data.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/abilities/klon_ilusi.tres" id="2_ya"]
+[ext_resource type="Resource" path="res://data/abilities/mata_titik_lemah.tres" id="3_ha"]
+
+[resource]
+script = ExtResource("1_bp")
+id = &"eyes"
+display_name = "Mata"
+order_index = 6
+boss_id = &"boss_06_kitsune"
+power_stars = 3
+yokai_ability = ExtResource("2_ya")
+hero_ability = ExtResource("3_ha")

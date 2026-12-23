@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ability_data.gd" id="1_ab"]
+
+[resource]
+script = ExtResource("1_ab")
+id = &"wujud_kegelapan"
+display_name = "Wujud Kegelapan"
+mode = 0
+resource_type = 1
+cost = 60.0
+cooldown = 0.0
+damage = 0
+duration = 12.0
+description = "12s damage +60% & kecepatan +30%, kehilangan 1 Ruas saat berakhir (+60 Kegare)."
+effect_tags = Array[StringName]([&"dmg_plus_60", &"speed_plus_30", &"end_loss_1_ruas"])
+grants_movement = Array[StringName]([])

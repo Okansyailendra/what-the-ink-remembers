@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BossData" format=3 uid="uid://dkiap88i6spwu"]
+
+[ext_resource type="Script" uid="uid://cb8d0wv25eq5i" path="res://scripts/bosses/boss_phase_data.gd" id="1_vluvh"]
+[ext_resource type="Resource" uid="uid://drksgp4slg144" path="res://data/bosses/test_boss_phase_1.tres" id="2_tqre6"]
+[ext_resource type="Resource" uid="uid://b4yv6je3shf1" path="res://data/bosses/test_boss_phase_2.tres" id="3_27p0l"]
+[ext_resource type="Resource" uid="uid://ig6oar3m02qr" path="res://data/bosses/test_boss_phase_3.tres" id="4_w5qh1"]
+[ext_resource type="Script" uid="uid://bqluxcwfmgexv" path="res://scripts/bosses/boss_data.gd" id="5_qesuh"]
+
+[resource]
+script = ExtResource("5_qesuh")
+display_name = "Penjaga Uji (Kotak)"
+region_name = "Arena Uji P4"
+max_hp = 240
+body_size = Vector2(86, 132)
+phases = Array[ExtResource("1_vluvh")]([ExtResource("2_tqre6"), ExtResource("3_27p0l"), ExtResource("4_w5qh1")])
+intro_duration = 0.85
+body_part_id = &"test_body_part_01"
+weapon_id = &"forged_test_kanabo"
+memory_id = &"memory_test_01"
+letter_id = &"sayo_letter_test_01"

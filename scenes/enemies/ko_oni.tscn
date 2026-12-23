@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ryg3t2fyxtjp"]
+
+[ext_resource type="Script" path="res://scripts/enemies/ko_oni.gd" id="1_r2lmi"]
+[ext_resource type="Script" uid="uid://dkvda4l0p8h6y" path="res://scripts/combat/hurtbox_component.gd" id="2_45hup"]
+[ext_resource type="Texture2D" uid="uid://bm8imh5pue0gm" path="res://assets/art/enemies/desa_terbakar/ko_oni.png" id="3_0ng8a"]
+[ext_resource type="Texture2D" uid="uid://cilo4l7qkcvue" path="res://assets/art/fx/ink_slash.png" id="4_q53ge"]
+[ext_resource type="Script" uid="uid://bera2b3gd1s5r" path="res://scripts/combat/hitbox_component.gd" id="5_qxorq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jq86"]
+size = Vector2(44, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewnvs"]
+size = Vector2(52, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6b1nh"]
+size = Vector2(60, 56)
+
+[node name="KoOni" type="CharacterBody2D" unique_id=2012655198]
+collision_layer = 8
+script = ExtResource("1_r2lmi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1144645354]
+shape = SubResource("RectangleShape2D_3jq86")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1713310749]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_45hup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=2119009530]
+shape = SubResource("RectangleShape2D_ewnvs")
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1219334687]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=806529083]
+position = Vector2(0, -3)
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("3_0ng8a")
+flip_h = true
+
+[node name="TelegraphBadge" type="ColorRect" parent="VisualRoot" unique_id=64569893]
+visible = false
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
+offset_bottom = -44.0
+color = Color(1, 0.85, 0.22, 1)
+
+[node name="SlashSprite" type="Sprite2D" parent="VisualRoot" unique_id=1931939457]
+visible = false
+position = Vector2(42, -4)
+scale = Vector2(0.16, 0.18)
+texture = ExtResource("4_q53ge")
+
+[node name="AttackHitbox" type="Area2D" parent="VisualRoot" unique_id=1940089486]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+script = ExtResource("5_qxorq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/AttackHitbox" unique_id=907320645]
+position = Vector2(44, -4)
+shape = SubResource("RectangleShape2D_6b1nh")
